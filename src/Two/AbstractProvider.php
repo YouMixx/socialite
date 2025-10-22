@@ -104,6 +104,13 @@ abstract class AbstractProvider implements ProviderContract
     protected $user;
 
     /**
+     * The additional config keys that are allowed to be retrieved from the config.
+     *
+     * @var array
+     */
+    protected static array $additionalConfigKeys = [];
+
+    /**
      * Create a new provider instance.
      *
      * @param  \Illuminate\Http\Request  $request
@@ -210,6 +217,16 @@ abstract class AbstractProvider implements ProviderContract
         }
 
         return array_merge($fields, $this->parameters);
+    }
+
+    /**
+     * Get the additional config keys.
+     *
+     * @return array
+     */
+    public static function additionalConfigKeys()
+    {
+        return self::$additionalConfigKeys;
     }
 
     /**
